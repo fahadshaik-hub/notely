@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notely</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #4da0b0, #b06ab3);
+    color: #fff;
+}
+
+
+.navbar {
+    margin: 20px;
+    padding: 15px 40px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links span {
+    margin-left: 20px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-links span:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.nav-links .active {
+    background: linear-gradient(135deg, #536fe9, #7243a1);
+}
+</style>
+
+<nav class="navbar">
+    <div class="logo">
+        📘 <span>Notely</span>
+    </div>
+    <ul class="nav-links">
+        <li class="active"><a href="index2.html">Home</a></li>
+        <li class="active"><a href="uploadnotes2.html">upload-notes</a></li>
+        <li class="active"><a href="ai2.html">ai help</a></li>
+    </ul>
+</nav>
+
+
+<section class="hero">
+    <span class="badge">✨ AI-Powered Learning Platform</span>
+    <h1>Welcome to <span>Notely</span></h1>
+    <p>
+        AI powered notes sharing platform for students who want<br>
+        to learn smarter, not harder.
+    </p>
+
+    <div class="buttons">
+        <button class="btn primary"><a href="uploadnotes2.html"> Upload Notes</a></button>
+        <button class="btn secondary"
+        onclick="window.open('https://drive.google.com/drive/folders/1RwAATVbOYF0SoOtuH8KNzxwMg8OFXvXW','_blank')">
+        📂 View Uploaded Notes</button>
+    </div>
+</section>
+
+
+
+
+<section class="features">
+    <div class="card">
+        📘
+        <h3>Share Notes</h3>
+        <p>Upload and share your study notes with fellow students</p>
+    </div>
+
+    <div class="card">
+        ✨
+        <h3>AI Assistance</h3>
+        <p>Get instant explanations and summaries using AI</p>
+    </div>
+
+    <div class="card">
+        👥
+        <h3>Collaborate</h3>
+        <p>Learn together and access shared resources</p>
+    </div>
+</section>
+
+</body>
+</html>

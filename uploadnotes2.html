@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Notes | Notely</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+<style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #3ba6bc, #c869cb);
+    color: #fff;
+}
+
+
+.navbar {
+    margin: 20px;
+    padding: 15px 40px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links span {
+    margin-left: 20px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-links span:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.nav-links .active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+   .upload-section {
+    text-align: center;
+    margin-top: 70px;
+    padding: 0 20px;
+}
+
+.badge {
+    background: rgba(255,255,255,0.25);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.upload-section h1 {
+    font-size: 48px;
+    margin: 20px 0 10px;
+}
+
+.subtitle {
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.upload-card {
+    max-width: 650px;
+    margin: auto;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    padding: 40px;
+}
+
+.drop-zone {
+    border: 2px dashed rgba(0,0,0,0.25);
+    border-radius: 20px;
+    padding: 50px 20px;
+    cursor: pointer;
+    display: block;
+    color: #333;
+    background: rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.drop-zone h3 {
+    margin: 15px 0 5px;
+}
+
+.drop-zone p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.drop-zone:hover {
+    background: rgba(255,255,255,0.8);
+}
+
+.error {
+    margin-top: 15px;
+    color: #ff4d4d;
+    font-size: 14px;
+    display: none;
+}
+
+.upload-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #4facfe, #9b59b6);
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.info {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+<nav class="navbar">
+    <div class="logo">
+        📘 <span>Notely</span>
+    </div>
+    <ul class="nav-links">
+        <li class="active"><a href="index2.html">Home</a></li>
+        <li class="active"><a href="uploadnotes2.html">upload-notes</a></li>
+        <li class="active"><a href="ai2.html">ai help</a></li>
+    </ul>
+</nav>
+
+<section class="upload-section">
+    <span class="badge">⬆ Share Your Knowledge</span>
+
+    <h1>Upload Your Notes</h1>
+    <p class="subtitle">Share your study materials with fellow students</p>
+
+    <div class="upload-card">
+        <label class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" hidden
+                accept=".pdf,.doc,.docx">
+            ⬆
+            <h3>Drop your file here or click to browse</h3>
+            <p>Supports PDF, DOC, DOCX files</p>
+        </label>
+
+        <p class="error" id="errorMsg">⚠ Please select a file first.</p>
+
+        <button class="upload-btn" onclick="openDrive()">
+            ⬆ Upload Notes
+        </button>
+
+        <p class="info">
+            Your notes will be uploaded to our shared Google Drive folder
+        </p>
+    </div>
+</section>
+
+<script>const fileInput = document.getElementById("fileInput");
+const errorMsg = document.getElementById("errorMsg");
+const dropZone = document.getElementById("dropZone");
+
+dropZone.addEventListener("dragover", e => {
+    e.preventDefault();
+    dropZone.style.background = "rgba(255,255,255,0.9)";
+});
+
+dropZone.addEventListener("dragleave", () => {
+    dropZone.style.background = "rgba(255,255,255,0.6)";
+});
+
+dropZone.addEventListener("drop", e => {
+    e.preventDefault();
+    fileInput.files = e.dataTransfer.files;
+    dropZone.style.background = "rgba(255,255,255,0.6)";
+});
+
+function openDrive() {
+    if (!fileInput.files.length) {
+        errorMsg.style.display = "block";
+        return;
+    }
+    errorMsg.style.display = "none";
+    alert("File selected successfully ✅ \n" +
+        "you will be redirected to Google Drive.\n"+
+        "Upload your Notes there."
+    );
+    window.open("https://drive.google.com/drive/folders/13NjDWBN-5Wv84Zy759EfcXwuwvwCTmf6?usp=sharing", "_blank")
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Help | Notely</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #4da0b0, #b06ab3);
+    color: #fff;
+}
+
+/* Navbar */
+.navbar {
+    margin: 20px;
+    padding: 15px 40px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links span {
+    margin-left: 20px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-links span:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.nav-links .active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* AI Section */
+.ai-section {
+    text-align: center;
+    margin-top: 70px;
+    padding: 0 20px;
+}
+
+.badge {
+    background: rgba(255,255,255,0.25);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.ai-section h1 {
+    font-size: 48px;
+    margin: 20px 0 10px;
+}
+
+.subtitle {
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+/* Card */
+.ai-card {
+    max-width: 720px;
+    margin: auto;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    padding: 40px;
+}
+
+/* Textarea */
+.ai-card textarea {
+    width: 100%;
+    height: 180px;
+    padding: 18px;
+    border-radius: 16px;
+    border: none;
+    resize: none;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+/* Instructions */
+.instructions {
+    text-align: left;
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.instructions h3 {
+    margin-bottom: 10px;
+}
+
+.instructions ol li {
+    margin-bottom: 8px;
+    opacity: 0.95;
+}
+
+/* Button */
+.ai-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #3c96e4, #a756c7);
+    transition: 0.3s;
+}
+
+.ai-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.info {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+</style>
+
+<nav class="navbar">
+    <div class="logo">
+        📘 <span>Notely</span>
+    </div>
+    <ul class="nav-links">
+        <li class="active"><a href="index2.html">Home</a></li>
+        <li class="active"><a href="uploadnotes2.html">upload-notes</a></li>
+        <li class="active"><a href="ai2.html">ai help</a></li>
+    </ul>
+</nav>
+
+
+
+<section class="ai-section">
+    <span class="badge">✨ Smart Learning Assistant</span>
+
+    <h1>AI Help</h1>
+    <p class="subtitle">
+        Paste your notes or question below.  
+        We’ll take you to Gemini for instant help.
+    </p>
+
+    <div class="ai-card">
+
+        <textarea id="aiInput"
+             placeholder="Example: Explain symatic tags in simple words with examples..."></textarea>
+
+        <div class="instructions">
+            <h3>How it works</h3>
+            <ol>
+                <li>Enter your question or notes</li>
+                <li>Click <b>AI Help</b></li>
+                <li>Your text will be copied automatically</li>
+                <li>Paste it in Gemini and press Enter</li>
+            </ol>
+        </div>
+
+        <button class="ai-btn" onclick="openGemini()">
+            ✨ AI Help
+        </button>
+
+        <p class="info">
+            You’ll be redirected to Google Gemini
+        </p>
+    </div>
+</section>
+
+<script>function openGemini() {
+    const text = document.getElementById("aiInput").value.trim();
+
+    if (!text) {
+        alert("Please enter your question or notes first.");
+        return;
+    }
+
+    const finalText =
+        "Explain this in simple student-friendly language with examples:\n\n" + text;
+
+    navigator.clipboard.writeText(finalText).then(() => {
+        alert("Your question is copied 📋\nPaste it in Gemini (Ctrl + V) and press Enter");
+        window.open("https://gemini.google.com/app", "_blank");
+    });
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
